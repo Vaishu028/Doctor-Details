@@ -1,0 +1,1400 @@
+/*
+ * Author       : zappyworkssoftwaresolutionsi
+ * Generated on : 21-Nov-2025 10:47:23
+ * Version      : 1.0
+ */
+ application "Doctor details"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "12-hr"
+ 	forms
+	{
+		form Appointment_form
+		{
+			displayname = "Appointment form"
+			success message = "Appointment Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Date_of_Appointment
+			(
+    			type = date
+				displayname = "Date of Appointment"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Patient_Name
+			(
+    			type = name
+				displayname = "Patient Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+	     			 visibility = false
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Speciality_Name
+			(
+				type = picklist	
+				displayname = "Speciality Name"
+				values  = Speciality_Name.ID
+    			displayformat = [Speciality]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Doctor_Name1
+			(
+				type = picklist	
+				displayname = "Doctor Name"
+				values  = Doctor_Details1[Speciality_Name.ID == input.Speciality_Name].ID
+    			displayformat = [Doctor_id + " - " + Doctor_name.first_name + " - " + Start_time + " - " + End_Time]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			Complaints
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Doctor_Details1
+		{
+			displayname = "Doctor Details"
+			success message = "Doctor Detail Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Date_Time
+			(
+    			type = datetime
+				displayname = "Date-Time"
+				initial value = "${zoho.currenttime}"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Doctor_name
+			(
+    			type = name
+				displayname = "Doctor name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+	     			 visibility = false
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Speciality_Name
+			(
+				type = picklist	
+				displayname = "Speciality Name"
+				values  = Speciality_Name.ID
+    			displayformat = [Speciality]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Start_time
+			(
+    			type = time
+				displayname = "Start time"
+				timedisplayoptions = "hh:mm" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have End_Time
+			(
+    			type = time
+				displayname = "End Time"
+				timedisplayoptions = "hh:mm" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Doctor_id
+			(
+    			type = autonumber
+				displayname = "Doctor id"
+				start index = 101
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Employee_details
+		{
+			displayname = "Employee details"
+			success message = "Employee Detail Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Role
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Speciality_Name
+		{
+			displayname = "Speciality Name"
+			success message = "Speciality Name Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Speciality
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Doctor_Details
+		{
+			displayName = "All Doctor Details"
+			show all rows from Doctor_Details1    
+			(
+				Doctor_name  as "Doctor name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Doctor_id as "Doctor id"
+				End_Time as "End Time"
+				Start_time as "Start time"
+				Speciality_Name as "Speciality Name"
+				Date_Time as "Date-Time"
+			)
+		}
+		default list All_Appointments
+		{
+			displayName = "All Appointments"
+			show all rows from Appointment_form    
+			(
+				Complaints
+				Date_of_Appointment as "Date of Appointment"
+				Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Patient_Name  as "Patient Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Speciality_Name as "Speciality Name"
+				Doctor_Name1 as "Doctor Name"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+			)
+		}
+		default list All_Speciality_Names
+		{
+			displayName = "All Speciality Names"
+			show all rows from Speciality_Name    
+			(
+				Speciality
+			)
+		}
+		default list All_Employee_Details
+		{
+			displayName = "All Employee Details"
+			show all rows from Employee_details    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Age
+				Department
+				Role
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			no_previous_date as "no previous date"
+			{
+				type =  form
+				form = Appointment_form
+				record event = on add or edit
+
+				on user input of Date_of_Appointment
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Date_of_Appointment <= zoho.currentdate)
+										{
+											alert "previous date not allowed";
+											input.Date_of_Appointment = null;
+										}
+						)
+					}
+				}
+
+			}
+			no_same_time as "no same time"
+			{
+				type =  form
+				form = Doctor_Details1
+				record event = on add or edit
+
+				on user input of Start_time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// Validate End time
+										if(input.Start_time != null && input.End_Time != null)
+										{
+											// Same time
+											if(input.Start_time == input.End_Time)
+											{
+												alert "Start and End time cannot be the same.";
+												input.End_Time = '';
+											}
+											// Start greater than End
+											else if(input.Start_time > input.End_Time)
+											{
+												alert "End time must be after Start time.";
+												input.End_Time = '';
+											}
+										}
+						)
+					}
+				}
+
+			}
+			alert as "alert"
+			{
+				type =  form
+				form = Doctor_Details1
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Start_time == input.End_Time)
+										{
+											alert "Invalid entries. Start and End time cannot be same.";
+											input.End_Time = null;
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			hide_nnd_disabled_fields as "hide nnd disabled fields"
+			{
+				type =  form
+				form = Doctor_Details1
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Date_Time;
+					}
+				}
+
+			}
+			integrate_meeting as "integrate meeting"
+			{
+				type =  form
+				form = Appointment_form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											meeting_data = Map();
+										session_info = Map();
+										session_info.put("topic","Monthly Marketing Meeting");
+										session_info.put("presenter",60039556280);
+										session_info.put("startTime","Nov 19, 2025 07:00 PM");
+										session_info.put("duration",2000);
+										session_info.put("timezone","Asia/Calcutta");
+										paticipants = List();
+										participants1 = Map();
+										participants1.put("email",input.Email);
+										paticipants.add(participants1);
+										session_info.put("participants",paticipants);
+										meeting_data.put("session",session_info);
+										response = invokeurl
+										[
+											url :"https://meeting.zoho.in/api/v2/60045081513/sessions.json"
+											type :POST
+											parameters:meeting_data.toString()
+											connection:"zoho_oauth_connection1"
+										];
+										info response;
+						)
+					}
+				}
+
+			}
+			time_validations as "time validations"
+			{
+				type =  form
+				form = Doctor_Details1
+				record event = on add or edit
+
+				on user input of End_Time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// Validate End time
+										if(input.Start_time != null && input.End_Time != null)
+										{
+											if(input.Start_time == input.End_Time)
+											{
+												alert "Start and End time cannot be the same.";
+												input.End_Time = '';
+											}
+											else if(input.Start_time > input.End_Time)
+											{
+												alert "End time must be after Start time.";
+												input.End_Time = '';
+											}
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+		schedule
+		{
+			send_mail as "send mail"
+			{
+				type =  schedule
+					status = inactive
+				start = "2025-08-29 18:25:56"
+				frequency = daily
+				time zone = "Asia/Kolkata"
+				on start
+				{
+					actions 
+					{
+					on load
+					(
+						sendmail
+										[
+											from :zoho.loginuserid
+											to :"vaishuvenkatesan028@gmail.com"
+											subject :"appointment"
+											message :"<div>please come on time</div>"
+										]
+					)
+					}
+				}
+			}
+			vhfgjhd as "vhfgjhd"
+			{
+				type =  schedule
+					status = inactive
+				start = "2025-08-29 18:30:43"
+				frequency = daily
+				time zone = "Asia/Kolkata"
+				on start
+				{
+					actions 
+					{
+					on load
+					(
+						sendmail
+										[
+											from :zoho.loginuserid
+											to :"vaishuvenkatesan028@gmail.com"
+											subject :"appointment"
+											message :"<div>please come on time</div>"
+										]
+					)
+					}
+				}
+			}
+			mobile_number as "mobile number"
+			{
+				type =  schedule
+					status = inactive
+				start = "2025-08-29 19:07:00"
+				frequency = daily
+				time zone = "Asia/Kolkata"
+				on start
+				{
+					actions 
+					{
+						sendsms
+						(
+							to : "+91 7867905856"
+							message : "hey come on time."
+							connection : twilio_connection
+						)
+					}
+					actions 
+					{
+						sendsms
+						(
+							to : "+91 9361462241"
+							message : "olunga v2 poi seru"
+							connection : twilio_connection
+						)
+					}
+					actions 
+					{
+						sendsms
+						(
+							to : "+91 7695939933"
+							message : "mouli moonchoya odai"
+							connection : twilio_connection
+						)
+					}
+					actions 
+					{
+						sendsms
+						(
+							to : "+91 9003698064"
+							message : "5+5 pathtu un vaila vilum kuththu "
+							connection : twilio_connection
+						)
+					}
+				}
+			}
+		}
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	connections
+	{
+		twilio_connection
+		(
+			displayname = "Twilio Connection"
+			connector = twilio
+			permissions = {"send_sms"}
+		)
+		zoho_oauth_connection1
+		(
+			displayname = "Zoho OAuth Connection1"
+			connector = zoho_oauth
+			permissions = {"WorkDrive.files.CREATE","ZohoBooks.contacts.CREATE","ZohoBooks.contacts.DELETE","ZohoBooks.contacts.READ","ZohoBooks.contacts.UPDATE","ZohoBooks.invoices.CREATE","ZohoBooks.invoices.DELETE","ZohoBooks.invoices.READ","ZohoBooks.invoices.UPDATE","ZohoInventory.items.CREATE","ZohoMeeting.meeting.CREATE"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form Appointment_form
+			{
+				label placement = left
+			}
+			form Doctor_Details1
+			{
+				label placement = left
+			}
+			form Employee_details
+			{
+				label placement = left
+			}
+			form Speciality_Name
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Doctor_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Doctor_name as "Doctor name"
+								Doctor_id as "Doctor id"
+								End_Time as "End Time"
+								Start_time as "Start time"
+								Speciality_Name as "Speciality Name"
+								Date_Time as "Date-Time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Doctor_name as "Doctor name"
+								Doctor_id as "Doctor id"
+								End_Time as "End Time"
+								Start_time as "Start time"
+								Speciality_Name as "Speciality Name"
+								Date_Time as "Date-Time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Appointments
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Complaints
+								Date_of_Appointment as "Date of Appointment"
+								Address
+								Patient_Name as "Patient Name"
+								Speciality_Name as "Speciality Name"
+								Doctor_Name1 as "Doctor Name"
+								Phone_Number as "Phone"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Complaints
+								Date_of_Appointment as "Date of Appointment"
+								Address
+								Patient_Name as "Patient Name"
+								Speciality_Name as "Speciality Name"
+								Doctor_Name1 as "Doctor Name"
+								Phone_Number as "Phone"
+								Email
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Speciality_Names
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Speciality
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Speciality
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Employee_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Age
+								Department
+								Role
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Age
+								Department
+								Role
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				systemcomponent
+				{
+					type = localization
+					displayname = "Language Selection"
+					icon = "education-language"
+				}
+				systemcomponent
+				{
+					type = connection
+					displayname = "Integrations"
+					icon = "tech-2-connection"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = pending
+					displayname = "Pending Tasks"
+					icon = "ui-2-hourglass"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = completed
+					displayname = "Completed Tasks"
+					icon = "design-todo"
+				}
+				form  Employee_details
+				{
+					icon = "users-2-contacts-44"
+				}
+				report All_Employee_Details
+				{
+					icon = "tech-desktop"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Doctor_Details
+				{
+					displayname = "Doctor Details"
+					icon = "health-bag-49"
+					form  Doctor_Details1
+					{
+						icon = "health-bag-49"
+					}
+					report All_Doctor_Details
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Appointments
+				{
+					displayname = "Appointments"
+					icon = "ui-1-calendar-grid-61"
+					form  Appointment_form
+					{
+						icon = "design-2-form"
+					}
+					report All_Appointments
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Speciality_Names
+				{
+					displayname = "Speciality Names"
+					icon = "shopping-receipt-list-43"
+					form  Speciality_Name
+					{
+						icon = "business-badge"
+					}
+					report All_Speciality_Names
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 6
+			font = "lato"
+			color options
+			{
+				color = "4"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Appointment_form
+			{
+				label placement = auto
+			}
+			form Doctor_Details1
+			{
+				label placement = auto
+			}
+			form Employee_details
+			{
+				label placement = auto
+			}
+			form Speciality_Name
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Appointment_form
+			{
+				label placement = auto
+			}
+			form Doctor_Details1
+			{
+				label placement = auto
+			}
+			form Employee_details
+			{
+				label placement = auto
+			}
+			form Speciality_Name
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
